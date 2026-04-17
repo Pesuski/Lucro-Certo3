@@ -1,0 +1,107 @@
+{
+  "entities": {
+    "users": {
+      "title": "User Profile",
+      "description": "Stores user preferences and application state",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "monthlyGoal": { "type": "number" },
+        "dailyGoal": { "type": "number" },
+        "hasSeenTutorial": { "type": "boolean" },
+        "growthSimulation": {
+          "type": "object",
+          "properties": {
+            "profitPerSale": { "type": "number" },
+            "salesPerDay": { "type": "number" }
+          }
+        }
+      },
+      "required": ["uid", "email"]
+    },
+    "transactions": {
+      "title": "Transaction",
+      "description": "A financial transaction (income or expense)",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "type": { "type": "string", "enum": ["income", "expense"] },
+        "amount": { "type": "number" },
+        "description": { "type": "string" },
+        "date": { "type": "string", "format": "date" },
+        "category": { "type": "string" },
+        "account": { "type": "string", "enum": ["business", "personal"] }
+      },
+      "required": ["id", "userId", "type", "amount", "description", "date"]
+    },
+    "debts": {
+      "title": "Debt",
+      "description": "A debt to pay or receive",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "type": { "type": "string", "enum": ["to_pay", "to_receive"] },
+        "person": { "type": "string" },
+        "amount": { "type": "number" },
+        "description": { "type": "string" },
+        "dueDate": { "type": "string", "format": "date" },
+        "paid": { "type": "boolean" }
+      },
+      "required": ["id", "userId", "type", "person", "amount", "dueDate"]
+    },
+    "tasks": {
+      "title": "Task",
+      "description": "A checklist item",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "text": { "type": "string" },
+        "completed": { "type": "boolean" }
+      },
+      "required": ["id", "userId", "text", "completed"]
+    },
+    "alarms": {
+      "title": "Routine Alarm",
+      "description": "A routine alert for the user",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "label": { "type": "string" },
+        "time": { "type": "string" },
+        "enabled": { "type": "boolean" },
+        "soundType": { "type": "string", "enum": ["default", "fast", "gentle", "digital", "custom"] },
+        "customSoundUrl": { "type": "string" }
+      },
+      "required": ["id", "userId", "label", "time", "enabled", "soundType"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "users",
+      "description": "User settings and profile"
+    },
+    "/transactions/{transactionId}": {
+      "schema": "transactions",
+      "description": "Financial transactions"
+    },
+    "/debts/{debtId}": {
+      "schema": "debts",
+      "description": "Debts control"
+    },
+    "/tasks/{taskId}": {
+      "schema": "tasks",
+      "description": "Checklist tasks"
+    },
+    "/alarms/{alarmId}": {
+      "schema": "alarms",
+      "description": "Routine alarms"
+    }
+  }
+}
